@@ -17,7 +17,7 @@ static const pin_info_t pins[] = {
 	{ "P9_30",  2, 0, NULL },
 	{ "P9_28",  3, 1, NULL },
 	{ "P9_92",  4, 0, "second ball of header pin P9_42; P9_42 itself must stay an input" },
-	{ "P9_27",  5, 0, NULL },
+	{ "P9_27",  5, 0, "no output on the tested stock Debian 12 image despite pruout mux; avoid - use P8_12" },
 	{ "P9_91",  6, 0, "second ball of header pin P9_41; P9_41 itself must stay an input" },
 	{ "P9_25",  7, 1, "on the BeagleBone Black this pin carries the 24.576 MHz audio clock; avoid" },
 	{ "P8_12", 14, 0, NULL },

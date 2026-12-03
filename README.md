@@ -25,15 +25,19 @@ music --> LedFx (PC/server, turns audio into effects) --DDP/UDP 4048--> pruddp (
 
 | Header pin | PRU0 R30 bit | Notes |
 |---|---|---|
-| P9_30 | 2 | free on the stock image |
-| P9_27 | 5 | free on the stock image |
-| P8_12 | 14 | free on the stock image |
+| P9_30 | 2 | free; hardware-verified |
+| P9_27 | 5 | NO output on the tested BBB (stock Debian 12) despite correct pruout mux - avoid; use P8_12 |
+| P8_12 | 14 | free; hardware-verified (recommended) |
 | P8_11 | 15 | free on the stock image |
 | P9_31 | 0 | HDMI audio pin: needs `disable_uboot_overlay_audio=1` |
 | P9_29 | 1 | HDMI audio pin: needs `disable_uboot_overlay_audio=1` |
 | P9_28 | 3 | HDMI audio pin: needs `disable_uboot_overlay_audio=1` |
 | P9_91, P9_92 | 6, 4 | second balls of P9_41 / P9_42; advanced |
 | P9_25 | 7 | carries the 24.576 MHz audio clock on the BBB; avoid |
+
+> Hardware-verified so far: **P9_30** (bit 2) and **P8_12** (bit 14). **P9_27** configures correctly (pruout,
+> mode 5) but produced no output on the tested stock Debian 12 image, so avoid it; the P8-header pins (P8_12,
+> P8_11) are the most reliable. The remaining bit assignments are inferred from the TRM, not yet hardware-checked.
 
 - The BeagleBone drives 3.3 V. Most strips accept it over a short wire; for long runs or picky strips
   put a 3.3 V to 5 V buffer between the pin and the strip's data input.
