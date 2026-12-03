@@ -1,0 +1,18 @@
+[Unit]
+Description=pruddp - DDP pixel data to WS281x strips via the BeagleBone PRU
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# root is needed for /dev/mem (PRU shared RAM), remoteproc and the pinmux helpers
+ExecStart=/usr/local/sbin/pruddp -c /etc/pruddp.conf
+Restart=on-failure
+RestartSec=3
+Nice=-5
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
