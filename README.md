@@ -9,8 +9,11 @@ by the BeagleBone's PRU0, so the strips stay glitch-free while Linux is busy.
   custom kernel, no device-tree rebuild; for up to 4 strips no boot change at all.
 - Free and open source (MIT). Written from scratch; no licence keys.
 
-> Status: 0.1.0. Built and verified in simulation (the PRU firmware binary is run in a cycle-counting
-> simulator and its output waveform decoded back to pixels). First hardware test pending.
+> Status: 0.1.0. Verified in simulation (the PRU firmware binary is run in a cycle-counting simulator
+> and its output waveform decoded back to pixels) and on real hardware: running on a BeagleBone Black
+> (stock BeagleBoard.org Debian 12) driving a WS2812B strip - first light, chase/comet/fill patterns,
+> and live music-reactive playback via LedFx over DDP all confirmed on the bench. Parallel multi-output
+> (up to 8 strips) is exercised in simulation; not yet all hardware-tested.
 
 ## How it fits together
 
